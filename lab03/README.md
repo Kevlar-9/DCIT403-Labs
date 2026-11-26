@@ -18,4 +18,26 @@ Put outputs, traces, logs and screenshots in `evidence/`. Answer `concept_check.
 
 `data/pharmacy_stock.csv` is regenerated relative to today by `python scripts/refresh_dates.py` (run from the repository root), so "items expiring within 60 days" always returns results.
 
+## Native function calling
+
+From `lab03/`, run `python function_calling.py "Do we have amoxicillin 500mg?"`
+to try the standalone LiteLLM function-calling example.
+
+## Running the MCP agent
+
+From `lab03/`, run the server with `python server.py`, or test it with
+`npx @modelcontextprotocol/inspector python server.py`. The async client
+discovers the server's tools and can be run with:
+
+```bash
+python client_agent.py --question "Do we have amoxicillin 500mg?"
+```
+
+Every client tool call is appended to `evidence/tool_calls.jsonl`. The
+`record_sale` tool updates the inventory CSV; it rejects non-positive
+quantities, unavailable items, and sales larger than the available stock.
+Use `python client_agent.py --react --question "..."` for a ReAct-style
+MCP trace. Add `--trace-file evidence/react_via_mcp.txt` to save a trace and
+note the prompt/parser changes.
+
 **Note on MCP versions.** The manual's code uses `from mcp.server.fastmcp import FastMCP` (mcp 1.x). `requirements.txt` keeps `mcp` below version 2, where this was renamed. If you see `No module named 'mcp.server.fastmcp'`, run `pip install "mcp>=1.9,<2"`.

@@ -1,0 +1,14 @@
+Lab 3 ReAct agent using MCP
+Question: Do we have amoxicillin 500mg?
+Tool list: discovered from the pharmacy-stock MCP server with list_tools().
+Action 1: check_stock({"item": "amoxicillin", "strength": "500mg"})
+Observation 1: {
+  "item": "Amoxicillin",
+  "strength": "500mg",
+  "form": "capsules (pack of 21)",
+  "quantity": "40",
+  "unit_price_ghs": "35.00",
+  "expiry_date": "2027-12-26"
+}
+Final answer: Yes – Amoxicillin 500 mg capsules (pack of 21) are in stock. 40 packs are available at GHS 35.00 each.
+Change from the Lab 2 text protocol: the prompt directs the agent to select discovered MCP tools; the parser handles native JSON tool calls and sends observations as tool-role messages instead of parsing textual Action/Observation markers.
